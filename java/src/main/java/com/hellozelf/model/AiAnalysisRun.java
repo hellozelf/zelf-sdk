@@ -14,6 +14,7 @@ import java.util.List;
 public record AiAnalysisRun(
         @JsonProperty("id") String id,
         @JsonProperty("scope") String scope,
-        @JsonProperty("status") String status
+        @JsonProperty("status") String status,
+        @JsonProperty("failure_reason") String failureReason
 ) {
 }

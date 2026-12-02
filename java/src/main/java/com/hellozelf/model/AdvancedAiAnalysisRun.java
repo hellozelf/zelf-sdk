@@ -15,6 +15,7 @@ import java.util.List;
 public record AdvancedAiAnalysisRun(
         @JsonProperty("id") String id,
         @JsonProperty("status") String status,
-        @JsonProperty("dashboard_url") String dashboardUrl
+        @JsonProperty("dashboard_url") String dashboardUrl,
+        @JsonProperty("failure_reason") String failureReason
 ) {
 }

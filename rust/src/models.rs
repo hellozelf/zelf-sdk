@@ -972,6 +972,10 @@ pub struct AdvancedAiAnalysisResult {
     pub created_at: String,
     /// When the run was last modified (UTC, ISO-8601).
     pub modified_at: String,
+    /// Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up,
+    /// otherwise `null`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub failure_reason: Option<String>,
 }
 
 /// A single advanced run, without its result payload. The run ``result`` is not included;
@@ -988,6 +992,10 @@ pub struct AdvancedAiAnalysisRun {
     /// get it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dashboard_url: Option<String>,
+    /// Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up,
+    /// otherwise `null`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub failure_reason: Option<String>,
 }
 
 /// What the comments say, as a whole.
@@ -1865,6 +1873,10 @@ pub struct AiAnalysisResult {
     pub created_at: String,
     /// When the run was last modified (UTC, ISO-8601).
     pub modified_at: String,
+    /// Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up,
+    /// otherwise `null`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub failure_reason: Option<String>,
 }
 
 /// A single analysis run, without its result payload. The run ``result`` is not included;
@@ -1878,6 +1890,10 @@ pub struct AiAnalysisRun {
     /// Run status: one of `IN_PROGRESS`, `COMPLETED`, `EMPTY_RESULT` (finished with no matching
     /// content), or `FAILED`.
     pub status: String,
+    /// Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up,
+    /// otherwise `null`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub failure_reason: Option<String>,
 }
 
 /// The brand a row of analytics belongs to.
@@ -2823,6 +2839,10 @@ pub struct CreatorVettingResult {
     /// `CreatorVettingReport` schema. Returns `null` until the run completes.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub result: Option<ResultFile>,
+    /// Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up,
+    /// otherwise `null`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub failure_reason: Option<String>,
 }
 
 /// A lightweight analysis run that belongs to a vetting. This representation omits the
@@ -2836,6 +2856,10 @@ pub struct CreatorVettingRun {
     /// Status of the analysis. One of `IN_PROGRESS`, `COMPLETED`, `EMPTY_RESULT` (finished with
     /// no matching content), or `FAILED`.
     pub status: String,
+    /// Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up,
+    /// otherwise `null`.
+    #[serde(default, skip_serializing_if = "Option::is_none")]
+    pub failure_reason: Option<String>,
 }
 
 /// One brand placement detection run.

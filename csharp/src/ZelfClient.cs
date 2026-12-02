@@ -10,7 +10,7 @@ namespace Zelf;
 public sealed class ZelfClient : IDisposable
 {
     /// <summary>The SDK version sent in the User-Agent header.</summary>
-    public const string Version = "1.5.0";
+    public const string Version = "1.6.0";
 
     private readonly Transport _transport;
 
