@@ -1825,6 +1825,8 @@ export interface components {
        * @description When the run was last modified (UTC, ISO-8601).
        */
       modified_at: string
+      /** @description Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`. */
+      readonly failure_reason: string | null
     }
     /**
      * @description A single advanced run, without its result payload.
@@ -1839,6 +1841,8 @@ export interface components {
       readonly status: string
       /** @description Signed link to the run's interactive dashboard, for showing a person the analysis. Valid for about 72 hours. `null` while a fresh link is being prepared; read the run again to get it. */
       readonly dashboard_url: string | null
+      /** @description Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`. */
+      readonly failure_reason: string | null
     }
     /** @description What the comments say, as a whole. */
     AdvancedAudienceVoice: {
@@ -2520,6 +2524,8 @@ export interface components {
        * @description When the run was last modified (UTC, ISO-8601).
        */
       modified_at: string
+      /** @description Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`. */
+      readonly failure_reason: string | null
     }
     /**
      * @description A single analysis run, without its result payload.
@@ -2534,6 +2540,8 @@ export interface components {
       scope: string
       /** @description Run status: one of `IN_PROGRESS`, `COMPLETED`, `EMPTY_RESULT` (finished with no matching content), or `FAILED`. */
       readonly status: string
+      /** @description Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`. */
+      readonly failure_reason: string | null
     }
     /** @enum {string} */
     AnalysisScopeEnum: 'CONTENT' | 'COMMENT'
@@ -3364,6 +3372,8 @@ export interface components {
       readonly status: string
       /** @description Signed, time-limited download of the run's analysis payload. Contains `download_url` (request it to retrieve the JSON), `expires_at` (Unix epoch seconds, approximately 24-hour TTL), and `format` (`json`). The document behind it follows the `CreatorVettingReport` schema. Returns `null` until the run completes. */
       readonly result?: components['schemas']['ResultFile'] | null
+      /** @description Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`. */
+      readonly failure_reason: string | null
     }
     /**
      * @description A lightweight analysis run that belongs to a vetting.
@@ -3378,6 +3388,8 @@ export interface components {
       scope: string
       /** @description Status of the analysis. One of `IN_PROGRESS`, `COMPLETED`, `EMPTY_RESULT` (finished with no matching content), or `FAILED`. */
       readonly status: string
+      /** @description Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`. */
+      readonly failure_reason: string | null
     }
     /** @enum {string} */
     DecisionPostureEnum: 'skeptic' | 'pragmatic' | 'evangelist' | 'unclear'

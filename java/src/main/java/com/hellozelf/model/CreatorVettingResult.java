@@ -18,6 +18,7 @@ public record CreatorVettingResult(
         @JsonProperty("modified_at") String modifiedAt,
         @JsonProperty("vetting_id") String vettingId,
         @JsonProperty("status") String status,
-        @JsonProperty("result") ResultFile result
+        @JsonProperty("result") ResultFile result,
+        @JsonProperty("failure_reason") String failureReason
 ) {
 }

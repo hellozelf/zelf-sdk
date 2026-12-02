@@ -454,7 +454,8 @@ public sealed record AdvancedAiAnalysisResult(
     [property: JsonPropertyName("result")] ResultFile? Result,
     [property: JsonPropertyName("dashboard_url")] string? DashboardUrl,
     [property: JsonPropertyName("created_at")] DateTimeOffset CreatedAt,
-    [property: JsonPropertyName("modified_at")] DateTimeOffset ModifiedAt
+    [property: JsonPropertyName("modified_at")] DateTimeOffset ModifiedAt,
+    [property: JsonPropertyName("failure_reason")] string? FailureReason
 );
 
 /// <summary>
@@ -465,7 +466,8 @@ public sealed record AdvancedAiAnalysisResult(
 public sealed record AdvancedAiAnalysisRun(
     [property: JsonPropertyName("id")] string Id,
     [property: JsonPropertyName("status")] string Status,
-    [property: JsonPropertyName("dashboard_url")] string? DashboardUrl
+    [property: JsonPropertyName("dashboard_url")] string? DashboardUrl,
+    [property: JsonPropertyName("failure_reason")] string? FailureReason
 );
 
 /// <summary>
@@ -934,7 +936,8 @@ public sealed record AiAnalysisResult(
     [property: JsonPropertyName("status")] string Status,
     [property: JsonPropertyName("result")] ResultFile? Result,
     [property: JsonPropertyName("created_at")] DateTimeOffset CreatedAt,
-    [property: JsonPropertyName("modified_at")] DateTimeOffset ModifiedAt
+    [property: JsonPropertyName("modified_at")] DateTimeOffset ModifiedAt,
+    [property: JsonPropertyName("failure_reason")] string? FailureReason
 );
 
 /// <summary>
@@ -944,7 +947,8 @@ public sealed record AiAnalysisResult(
 public sealed record AiAnalysisRun(
     [property: JsonPropertyName("id")] string Id,
     [property: JsonPropertyName("scope")] string Scope,
-    [property: JsonPropertyName("status")] string Status
+    [property: JsonPropertyName("status")] string Status,
+    [property: JsonPropertyName("failure_reason")] string? FailureReason
 );
 
 /// <summary>
@@ -1730,7 +1734,8 @@ public sealed record CreatorVettingResult(
     [property: JsonPropertyName("modified_at")] DateTimeOffset ModifiedAt,
     [property: JsonPropertyName("vetting_id")] string VettingId,
     [property: JsonPropertyName("status")] string Status,
-    [property: JsonPropertyName("result")] ResultFile? Result
+    [property: JsonPropertyName("result")] ResultFile? Result,
+    [property: JsonPropertyName("failure_reason")] string? FailureReason
 );
 
 /// <summary>
@@ -1741,7 +1746,8 @@ public sealed record CreatorVettingResult(
 public sealed record CreatorVettingRun(
     [property: JsonPropertyName("id")] string Id,
     [property: JsonPropertyName("scope")] string Scope,
-    [property: JsonPropertyName("status")] string Status
+    [property: JsonPropertyName("status")] string Status,
+    [property: JsonPropertyName("failure_reason")] string? FailureReason
 );
 
 /// <summary>

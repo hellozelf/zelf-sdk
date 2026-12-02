@@ -310,6 +310,7 @@ paths:
                       - id: ban_xJZFbcWNkF9M3brf
                         status: COMPLETED
                         dashboard_url: https://insights.hellozelf.com/zelf-analysis?ir_access=1718000000.sig
+                        failure_reason: python
                     item_count: 1
                     page: 1
                     next: null
@@ -454,6 +455,7 @@ paths:
                       - id: ban_xJZFbcWNkF9M3brf
                         status: COMPLETED
                         dashboard_url: https://insights.hellozelf.com/zelf-analysis?ir_access=1718000000.sig
+                        failure_reason: python
                     item_count: 1
                     page: 1
                     next: null
@@ -607,6 +609,7 @@ paths:
                       dashboard_url: https://insights.hellozelf.com/zelf-analysis?ir_access=1718000000.sig
                       created_at: '2026-05-12T14:30:00Z'
                       modified_at: '2026-05-12T15:00:00Z'
+                      failure_reason: python
                     item_count: 1
                     page: 1
                     next: null
@@ -1047,6 +1050,7 @@ paths:
                       - id: ban_xJZFbcWNkF9M3brf
                         scope: CONTENT
                         status: COMPLETED
+                        failure_reason: python
                     item_count: 1
                     page: 1
                     next: null
@@ -1189,6 +1193,7 @@ paths:
                       - id: ban_xJZFbcWNkF9M3brf
                         scope: CONTENT
                         status: COMPLETED
+                        failure_reason: python
                     item_count: 1
                     page: 1
                     next: null
@@ -1340,6 +1345,7 @@ paths:
                         format: json
                       created_at: '2026-05-12T14:30:00Z'
                       modified_at: '2026-05-12T15:00:00Z'
+                      failure_reason: python
                     item_count: 1
                     page: 1
                     next: null
@@ -5926,6 +5932,7 @@ paths:
                       - id: ban_xJZFbcWNkF9M3brf
                         scope: CONTENT
                         status: COMPLETED
+                        failure_reason: python
                       safety_checks:
                       - type: ADULT_CONTENT
                       content_scope:
@@ -6094,6 +6101,7 @@ paths:
                       - id: ban_xJZFbcWNkF9M3brf
                         scope: CONTENT
                         status: COMPLETED
+                        failure_reason: python
                       safety_checks:
                       - type: ADULT_CONTENT
                       content_scope:
@@ -6254,6 +6262,7 @@ paths:
                         download_url: https://storage.googleapis.com/zelf-webhook-snapshots/ai_analysis/run_8f2c.json?X-Goog-Signature=...
                         expires_at: 1718000000
                         format: json
+                      failure_reason: python
                     item_count: 1
                     page: 1
                     next: null
@@ -9882,10 +9891,18 @@ components:
           type: string
           format: date-time
           description: When the run was last modified (UTC, ISO-8601).
+        failure_reason:
+          type:
+          - string
+          - 'null'
+          readOnly: true
+          description: 'Why a `FAILED` run did not run: `quota_exceeded` when the
+            brand''s credits are used up, otherwise `null`.'
       required:
       - analysis_id
       - created_at
       - dashboard_url
+      - failure_reason
       - id
       - modified_at
       - status
@@ -9914,8 +9931,16 @@ components:
           description: Signed link to the run's interactive dashboard, for showing
             a person the analysis. Valid for about 72 hours. `null` while a fresh
             link is being prepared; read the run again to get it.
+        failure_reason:
+          type:
+          - string
+          - 'null'
+          readOnly: true
+          description: 'Why a `FAILED` run did not run: `quota_exceeded` when the
+            brand''s credits are used up, otherwise `null`.'
       required:
       - dashboard_url
+      - failure_reason
       - id
       - status
     AdvancedAudienceVoice:
@@ -11241,9 +11266,17 @@ components:
           type: string
           format: date-time
           description: When the run was last modified (UTC, ISO-8601).
+        failure_reason:
+          type:
+          - string
+          - 'null'
+          readOnly: true
+          description: 'Why a `FAILED` run did not run: `quota_exceeded` when the
+            brand''s credits are used up, otherwise `null`.'
       required:
       - analysis_id
       - created_at
+      - failure_reason
       - id
       - modified_at
       - scope
@@ -11268,7 +11301,15 @@ components:
           readOnly: true
           description: 'Run status: one of `IN_PROGRESS`, `COMPLETED`, `EMPTY_RESULT`
             (finished with no matching content), or `FAILED`.'
+        failure_reason:
+          type:
+          - string
+          - 'null'
+          readOnly: true
+          description: 'Why a `FAILED` run did not run: `quota_exceeded` when the
+            brand''s credits are used up, otherwise `null`.'
       required:
+      - failure_reason
       - id
       - scope
       - status
@@ -12968,8 +13009,16 @@ components:
           anyOf:
           - $ref: '#/components/schemas/ResultFile'
           - type: 'null'
+        failure_reason:
+          type:
+          - string
+          - 'null'
+          readOnly: true
+          description: 'Why a `FAILED` run did not run: `quota_exceeded` when the
+            brand''s credits are used up, otherwise `null`.'
       required:
       - created_at
+      - failure_reason
       - id
       - modified_at
       - scope
@@ -12995,7 +13044,15 @@ components:
           readOnly: true
           description: Status of the analysis. One of `IN_PROGRESS`, `COMPLETED`,
             `EMPTY_RESULT` (finished with no matching content), or `FAILED`.
+        failure_reason:
+          type:
+          - string
+          - 'null'
+          readOnly: true
+          description: 'Why a `FAILED` run did not run: `quota_exceeded` when the
+            brand''s credits are used up, otherwise `null`.'
       required:
+      - failure_reason
       - id
       - scope
       - status

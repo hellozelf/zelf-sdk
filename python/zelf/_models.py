@@ -32,6 +32,12 @@ class AdvancedAiAnalysisRun(BaseModel):
             description="Signed link to the run's interactive dashboard, for showing a person the analysis. Valid for about 72 hours. `null` while a fresh link is being prepared; read the run again to get it."
         ),
     ]
+    failure_reason: Annotated[
+        str | None,
+        Field(
+            description="Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`."
+        ),
+    ]
 
 
 class AdvancedContentForm(BaseModel):
@@ -563,6 +569,12 @@ class AiAnalysisRun(BaseModel):
         str,
         Field(
             description="Run status: one of `IN_PROGRESS`, `COMPLETED`, `EMPTY_RESULT` (finished with no matching content), or `FAILED`."
+        ),
+    ]
+    failure_reason: Annotated[
+        str | None,
+        Field(
+            description="Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`."
         ),
     ]
 
@@ -1131,6 +1143,12 @@ class CreatorVettingRun(BaseModel):
         str,
         Field(
             description="Status of the analysis. One of `IN_PROGRESS`, `COMPLETED`, `EMPTY_RESULT` (finished with no matching content), or `FAILED`."
+        ),
+    ]
+    failure_reason: Annotated[
+        str | None,
+        Field(
+            description="Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`."
         ),
     ]
 
@@ -2212,6 +2230,12 @@ class AdvancedAiAnalysisResult(BaseModel):
     modified_at: Annotated[
         AwareDatetime, Field(description="When the run was last modified (UTC, ISO-8601).")
     ]
+    failure_reason: Annotated[
+        str | None,
+        Field(
+            description="Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`."
+        ),
+    ]
 
 
 class AdvancedAudienceVoice(BaseModel):
@@ -2541,6 +2565,12 @@ class AiAnalysisResult(BaseModel):
     ]
     modified_at: Annotated[
         AwareDatetime, Field(description="When the run was last modified (UTC, ISO-8601).")
+    ]
+    failure_reason: Annotated[
+        str | None,
+        Field(
+            description="Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`."
+        ),
     ]
 
 
@@ -3185,6 +3215,12 @@ class CreatorVettingResult(BaseModel):
             description="Signed, time-limited download of the run's analysis payload. Contains `download_url` (request it to retrieve the JSON), `expires_at` (Unix epoch seconds, approximately 24-hour TTL), and `format` (`json`). The document behind it follows the `CreatorVettingReport` schema. Returns `null` until the run completes."
         ),
     ] = None
+    failure_reason: Annotated[
+        str | None,
+        Field(
+            description="Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`."
+        ),
+    ]
 
 
 class DetectionBrandResult(BaseModel):
