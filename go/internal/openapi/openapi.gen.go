@@ -644,7 +644,7 @@ type AdvancedAiAnalysisResult struct {
 	// CreatedAt When the run was created (UTC, ISO-8601).
 	CreatedAt time.Time `json:"created_at"`
 
-	// DashboardUrl Signed link to the run's interactive dashboard. Valid for about 72 hours. `null` while a fresh link is being prepared; read the run again to get it.
+	// DashboardUrl Link to the run's interactive dashboard. A signed link is valid for about 72 hours; a custom link (`https://insights.hellozelf.com/<name>`) does not expire. `null` while a fresh link is being prepared; read the run again to get it.
 	DashboardUrl nullable.Nullable[string] `json:"dashboard_url"`
 
 	// FailureReason Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`.
@@ -668,7 +668,7 @@ type AdvancedAiAnalysisResult struct {
 // The run “result“ is not included; retrieve it from
 // `advanced_ai_analysis.results` once “status“ is `COMPLETED`.
 type AdvancedAiAnalysisRun struct {
-	// DashboardUrl Signed link to the run's interactive dashboard, for showing a person the analysis. Valid for about 72 hours. `null` while a fresh link is being prepared; read the run again to get it.
+	// DashboardUrl Link to the run's interactive dashboard, for showing a person the analysis. A signed link is valid for about 72 hours; a custom link (`https://insights.hellozelf.com/<name>`) does not expire. `null` while a fresh link is being prepared; read the run again to get it.
 	DashboardUrl nullable.Nullable[string] `json:"dashboard_url"`
 
 	// FailureReason Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`.

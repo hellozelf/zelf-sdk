@@ -1813,7 +1813,7 @@ export interface components {
       readonly status: string
       /** @description Signed, time-limited download of the run's analysis payload: `download_url` (request it to retrieve the JSON), `expires_at` (Unix epoch seconds, approximately 24h TTL), and `format` (`json`). The document behind it follows the `AdvancedAiAnalysisReport` schema. `null` until the run completes. */
       readonly result?: components['schemas']['ResultFile'] | null
-      /** @description Signed link to the run's interactive dashboard. Valid for about 72 hours. `null` while a fresh link is being prepared; read the run again to get it. */
+      /** @description Link to the run's interactive dashboard. A signed link is valid for about 72 hours; a custom link (`https://insights.hellozelf.com/<name>`) does not expire. `null` while a fresh link is being prepared; read the run again to get it. */
       readonly dashboard_url: string | null
       /**
        * Format: date-time
@@ -1839,7 +1839,7 @@ export interface components {
       readonly id: string
       /** @description Run status: one of `IN_PROGRESS`, `COMPLETED`, `EMPTY_RESULT` (finished with no matching content), or `FAILED`. */
       readonly status: string
-      /** @description Signed link to the run's interactive dashboard, for showing a person the analysis. Valid for about 72 hours. `null` while a fresh link is being prepared; read the run again to get it. */
+      /** @description Link to the run's interactive dashboard, for showing a person the analysis. A signed link is valid for about 72 hours; a custom link (`https://insights.hellozelf.com/<name>`) does not expire. `null` while a fresh link is being prepared; read the run again to get it. */
       readonly dashboard_url: string | null
       /** @description Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`. */
       readonly failure_reason: string | null

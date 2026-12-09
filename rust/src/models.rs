@@ -964,7 +964,8 @@ pub struct AdvancedAiAnalysisResult {
     /// `null` until the run completes.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub result: Option<ResultFile>,
-    /// Signed link to the run's interactive dashboard. Valid for about 72 hours. `null` while a
+    /// Link to the run's interactive dashboard. A signed link is valid for about 72 hours; a
+    /// custom link (`https://insights.hellozelf.com/<name>`) does not expire. `null` while a
     /// fresh link is being prepared; read the run again to get it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dashboard_url: Option<String>,
@@ -987,9 +988,10 @@ pub struct AdvancedAiAnalysisRun {
     /// Run status: one of `IN_PROGRESS`, `COMPLETED`, `EMPTY_RESULT` (finished with no matching
     /// content), or `FAILED`.
     pub status: String,
-    /// Signed link to the run's interactive dashboard, for showing a person the analysis. Valid
-    /// for about 72 hours. `null` while a fresh link is being prepared; read the run again to
-    /// get it.
+    /// Link to the run's interactive dashboard, for showing a person the analysis. A signed
+    /// link is valid for about 72 hours; a custom link
+    /// (`https://insights.hellozelf.com/<name>`) does not expire. `null` while a fresh link is
+    /// being prepared; read the run again to get it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dashboard_url: Option<String>,
     /// Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up,

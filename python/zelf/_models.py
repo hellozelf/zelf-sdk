@@ -29,7 +29,7 @@ class AdvancedAiAnalysisRun(BaseModel):
     dashboard_url: Annotated[
         str | None,
         Field(
-            description="Signed link to the run's interactive dashboard, for showing a person the analysis. Valid for about 72 hours. `null` while a fresh link is being prepared; read the run again to get it."
+            description="Link to the run's interactive dashboard, for showing a person the analysis. A signed link is valid for about 72 hours; a custom link (`https://insights.hellozelf.com/<name>`) does not expire. `null` while a fresh link is being prepared; read the run again to get it."
         ),
     ]
     failure_reason: Annotated[
@@ -2221,7 +2221,7 @@ class AdvancedAiAnalysisResult(BaseModel):
     dashboard_url: Annotated[
         str | None,
         Field(
-            description="Signed link to the run's interactive dashboard. Valid for about 72 hours. `null` while a fresh link is being prepared; read the run again to get it."
+            description="Link to the run's interactive dashboard. A signed link is valid for about 72 hours; a custom link (`https://insights.hellozelf.com/<name>`) does not expire. `null` while a fresh link is being prepared; read the run again to get it."
         ),
     ]
     created_at: Annotated[
