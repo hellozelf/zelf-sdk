@@ -17,6 +17,7 @@ public record AiAnalysisResult(
         @JsonProperty("status") String status,
         @JsonProperty("result") ResultFile result,
         @JsonProperty("created_at") String createdAt,
-        @JsonProperty("modified_at") String modifiedAt
+        @JsonProperty("modified_at") String modifiedAt,
+        @JsonProperty("failure_reason") String failureReason
 ) {
 }

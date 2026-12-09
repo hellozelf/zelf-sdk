@@ -460,6 +460,8 @@ module Zelf
       field :created_at, "created_at", cast: :time
       # When the run was last modified (UTC, ISO-8601)
       field :modified_at, "modified_at", cast: :time
+      # Why a FAILED run did not run: quota_exceeded when the brand's credits are used...
+      field :failure_reason, "failure_reason"
     end
 
     # A single advanced run, without its result payload. The run ``result`` is not
@@ -472,6 +474,8 @@ module Zelf
       field :status, "status"
       # Signed link to the run's interactive dashboard, for showing a person the analysis
       field :dashboard_url, "dashboard_url"
+      # Why a FAILED run did not run: quota_exceeded when the brand's credits are used...
+      field :failure_reason, "failure_reason"
     end
 
     # What the comments say, as a whole.
@@ -1066,6 +1070,8 @@ module Zelf
       field :created_at, "created_at", cast: :time
       # When the run was last modified (UTC, ISO-8601)
       field :modified_at, "modified_at", cast: :time
+      # Why a FAILED run did not run: quota_exceeded when the brand's credits are used...
+      field :failure_reason, "failure_reason"
     end
 
     # A single analysis run, without its result payload. The run ``result`` is not
@@ -1077,6 +1083,8 @@ module Zelf
       field :scope, "scope"
       # Run status: one of IN_PROGRESS, COMPLETED, EMPTY_RESULT (finished with no...
       field :status, "status"
+      # Why a FAILED run did not run: quota_exceeded when the brand's credits are used...
+      field :failure_reason, "failure_reason"
     end
 
     # The brand a row of analytics belongs to.
@@ -1737,6 +1745,8 @@ module Zelf
       field :status, "status"
       # Signed, time-limited download of the run's analysis payload
       field :result, "result", cast: ResultFile
+      # Why a FAILED run did not run: quota_exceeded when the brand's credits are used...
+      field :failure_reason, "failure_reason"
     end
 
     # A lightweight analysis run that belongs to a vetting. This representation omits the
@@ -1749,6 +1759,8 @@ module Zelf
       field :scope, "scope"
       # Status of the analysis
       field :status, "status"
+      # Why a FAILED run did not run: quota_exceeded when the brand's credits are used...
+      field :failure_reason, "failure_reason"
     end
 
     # One brand placement detection run.

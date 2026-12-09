@@ -17,6 +17,7 @@ public record AdvancedAiAnalysisResult(
         @JsonProperty("result") ResultFile result,
         @JsonProperty("dashboard_url") String dashboardUrl,
         @JsonProperty("created_at") String createdAt,
-        @JsonProperty("modified_at") String modifiedAt
+        @JsonProperty("modified_at") String modifiedAt,
+        @JsonProperty("failure_reason") String failureReason
 ) {
 }

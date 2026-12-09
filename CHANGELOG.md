@@ -10,6 +10,16 @@ generated from, which has a version of its own.
 Entries below this line are written by `codegen/pipeline.py` from the
 structural diff between releases.
 
+## 1.5.1
+
+### Added
+- `AdvancedAiAnalysisResult.failure_reason`
+- `AdvancedAiAnalysisRun.failure_reason`
+- `AiAnalysisResult.failure_reason`
+- `AiAnalysisRun.failure_reason`
+- `CreatorVettingResult.failure_reason`
+- `CreatorVettingRun.failure_reason`
+
 ## 1.5.0
 
 ### Added

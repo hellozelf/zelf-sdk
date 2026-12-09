@@ -647,6 +647,9 @@ type AdvancedAiAnalysisResult struct {
 	// DashboardUrl Signed link to the run's interactive dashboard. Valid for about 72 hours. `null` while a fresh link is being prepared; read the run again to get it.
 	DashboardUrl nullable.Nullable[string] `json:"dashboard_url"`
 
+	// FailureReason Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`.
+	FailureReason nullable.Nullable[string] `json:"failure_reason"`
+
 	// Id ID of the analysis run.
 	Id string `json:"id"`
 
@@ -667,6 +670,9 @@ type AdvancedAiAnalysisResult struct {
 type AdvancedAiAnalysisRun struct {
 	// DashboardUrl Signed link to the run's interactive dashboard, for showing a person the analysis. Valid for about 72 hours. `null` while a fresh link is being prepared; read the run again to get it.
 	DashboardUrl nullable.Nullable[string] `json:"dashboard_url"`
+
+	// FailureReason Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`.
+	FailureReason nullable.Nullable[string] `json:"failure_reason"`
 
 	// Id ID of the analysis run.
 	Id string `json:"id"`
@@ -1441,6 +1447,9 @@ type AiAnalysisResult struct {
 	// CreatedAt When the run was created (UTC, ISO-8601).
 	CreatedAt time.Time `json:"created_at"`
 
+	// FailureReason Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`.
+	FailureReason nullable.Nullable[string] `json:"failure_reason"`
+
 	// Id ID of the analysis run.
 	Id string `json:"id"`
 
@@ -1462,6 +1471,9 @@ type AiAnalysisResult struct {
 // The run “result“ is not included; retrieve it from
 // `ai_analysis.results` once “status“ is `COMPLETED`.
 type AiAnalysisRun struct {
+	// FailureReason Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`.
+	FailureReason nullable.Nullable[string] `json:"failure_reason"`
+
 	// Id ID of the analysis run.
 	Id string `json:"id"`
 
@@ -2451,6 +2463,9 @@ type CreatorVettingResult struct {
 	// CreatedAt Time the analysis was created (UTC, ISO-8601).
 	CreatedAt time.Time `json:"created_at"`
 
+	// FailureReason Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`.
+	FailureReason nullable.Nullable[string] `json:"failure_reason"`
+
 	// Id Identifier of the analysis record.
 	Id string `json:"id"`
 
@@ -2475,6 +2490,9 @@ type CreatorVettingResult struct {
 // This representation omits the “result“. Retrieve it from
 // `creator_vetting.results` once “status“ is “COMPLETED“.
 type CreatorVettingRun struct {
+	// FailureReason Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`.
+	FailureReason nullable.Nullable[string] `json:"failure_reason"`
+
 	// Id Identifier of the analysis record.
 	Id string `json:"id"`
 

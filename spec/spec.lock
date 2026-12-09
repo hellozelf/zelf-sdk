@@ -845,6 +845,15 @@
             }
           },
           {
+            "name": "failure_reason",
+            "nullable": true,
+            "read_only": true,
+            "required": true,
+            "type": {
+              "kind": "str"
+            }
+          },
+          {
             "name": "id",
             "nullable": false,
             "read_only": true,
@@ -888,6 +897,15 @@
         "fields": [
           {
             "name": "dashboard_url",
+            "nullable": true,
+            "read_only": true,
+            "required": true,
+            "type": {
+              "kind": "str"
+            }
+          },
+          {
+            "name": "failure_reason",
             "nullable": true,
             "read_only": true,
             "required": true,
@@ -3164,6 +3182,15 @@
             }
           },
           {
+            "name": "failure_reason",
+            "nullable": true,
+            "read_only": true,
+            "required": true,
+            "type": {
+              "kind": "str"
+            }
+          },
+          {
             "name": "id",
             "nullable": false,
             "read_only": true,
@@ -3214,6 +3241,15 @@
       },
       {
         "fields": [
+          {
+            "name": "failure_reason",
+            "nullable": true,
+            "read_only": true,
+            "required": true,
+            "type": {
+              "kind": "str"
+            }
+          },
           {
             "name": "id",
             "nullable": false,
@@ -5859,6 +5895,15 @@
             }
           },
           {
+            "name": "failure_reason",
+            "nullable": true,
+            "read_only": true,
+            "required": true,
+            "type": {
+              "kind": "str"
+            }
+          },
+          {
             "name": "id",
             "nullable": false,
             "read_only": true,
@@ -5918,6 +5963,15 @@
       },
       {
         "fields": [
+          {
+            "name": "failure_reason",
+            "nullable": true,
+            "read_only": true,
+            "required": true,
+            "type": {
+              "kind": "str"
+            }
+          },
           {
             "name": "id",
             "nullable": false,
@@ -11769,5 +11823,5 @@
       }
     ]
   },
-  "version": "1.5.0"
+  "version": "1.5.1"
 }
