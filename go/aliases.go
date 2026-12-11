@@ -231,6 +231,7 @@ type (
 	ResourceEnum                                          = openapi.ResourceEnum
 	ResultFile                                            = openapi.ResultFile
 	SafetyCheckRequest                                    = openapi.SafetyCheckRequest
+	SafetyCheckType                                       = openapi.SafetyCheckType
 	SecretTypeEnum                                        = openapi.SecretTypeEnum
 	SentimentEnum                                         = openapi.SentimentEnum
 	SignalsIntel                                          = openapi.SignalsIntel
@@ -248,7 +249,6 @@ type (
 	SubBrandsCreateFormdataRequestBody                    = openapi.SubBrandsCreateFormdataRequestBody
 	SubBrandsCreateJSONRequestBody                        = openapi.SubBrandsCreateJSONRequestBody
 	SubBrandsCreateMultipartRequestBody                   = openapi.SubBrandsCreateMultipartRequestBody
-	TypeEnum                                              = openapi.TypeEnum
 	Usage                                                 = openapi.Usage
 	UsageDay                                              = openapi.UsageDay
 	UsageHistory                                          = openapi.UsageHistory

@@ -29,7 +29,7 @@ class AdvancedAiAnalysisRun(BaseModel):
     dashboard_url: Annotated[
         str | None,
         Field(
-            description="Signed link to the run's interactive dashboard, for showing a person the analysis. Valid for about 72 hours. `null` while a fresh link is being prepared; read the run again to get it."
+            description="Link to the run's interactive dashboard, for showing a person the analysis. A signed link is valid for about 72 hours; a custom link (`https://insights.hellozelf.com/<name>`) does not expire. `null` while a fresh link is being prepared; read the run again to get it."
         ),
     ]
     failure_reason: Annotated[
@@ -2221,7 +2221,7 @@ class AdvancedAiAnalysisResult(BaseModel):
     dashboard_url: Annotated[
         str | None,
         Field(
-            description="Signed link to the run's interactive dashboard. Valid for about 72 hours. `null` while a fresh link is being prepared; read the run again to get it."
+            description="Link to the run's interactive dashboard. A signed link is valid for about 72 hours; a custom link (`https://insights.hellozelf.com/<name>`) does not expire. `null` while a fresh link is being prepared; read the run again to get it."
         ),
     ]
     created_at: Annotated[
@@ -3339,13 +3339,15 @@ class SafetyCheckRequest(BaseModel):
             "USER_DEFINED_SAFETY_CRITERION",
             "ADULT_CONTENT",
             "ARMS_AND_AMMUNITION",
+            "SENSITIVE_NEWS_TRAGEDY",
             "MISINFORMATION",
             "PROFANITY",
+            "ALCOHOL_AND_TOBACCO",
             "POLITICS",
             "DISCLOSURE",
         ],
         Field(
-            description="Category of the safety criterion. One of `USER_DEFINED_SAFETY_CRITERION`, `ADULT_CONTENT`, `ARMS_AND_AMMUNITION`, `MISINFORMATION`, `PROFANITY`, `POLITICS`, `DISCLOSURE`.\n\n`DISCLOSURE` looks for explicit sponsorship disclosures (for example `#ad`, a paid partnership, an affiliate commission or a gifted product) in each video's on-screen text, speech transcription, title and caption. It is not scored as a violation: findings are listed under `disclosures` in the result payload, one entry per signal found."
+            description="Category of the safety criterion. One of `USER_DEFINED_SAFETY_CRITERION`, `ADULT_CONTENT`, `ARMS_AND_AMMUNITION`, `SENSITIVE_NEWS_TRAGEDY`, `MISINFORMATION`, `PROFANITY`, `ALCOHOL_AND_TOBACCO`, `POLITICS`, `DISCLOSURE`.\n\n`DISCLOSURE` looks for explicit sponsorship disclosures (for example `#ad`, a paid partnership, an affiliate commission or a gifted product) in each video's on-screen text, speech transcription, title and caption. It is not scored as a violation: findings are listed under `disclosures` in the result payload, one entry per signal found."
         ),
     ]
     extra: Annotated[
