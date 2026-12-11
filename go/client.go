@@ -3,7 +3,7 @@
 package zelf
 
 // Version is the SDK version sent in the User-Agent header.
-const Version = "1.6.0"
+const Version = "1.5.2"
 
 // Client is the Zelf APIs client. Create one with New.
 type Client struct {
