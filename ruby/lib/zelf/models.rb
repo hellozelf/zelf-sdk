@@ -129,6 +129,19 @@ module Zelf
       "creator",
     ].freeze
 
+    # Accepted values for SafetyCheckType.
+    SafetyCheckType = [
+      "USER_DEFINED_SAFETY_CRITERION",
+      "ADULT_CONTENT",
+      "ARMS_AND_AMMUNITION",
+      "SENSITIVE_NEWS_TRAGEDY",
+      "MISINFORMATION",
+      "PROFANITY",
+      "ALCOHOL_AND_TOBACCO",
+      "POLITICS",
+      "DISCLOSURE",
+    ].freeze
+
     # Accepted values for SecretTypeEnum.
     SecretTypeEnum = [
       "default",
@@ -174,17 +187,6 @@ module Zelf
     SubBrandTypeEnum = [
       "COMPETITIVE",
       "THEME",
-    ].freeze
-
-    # Accepted values for TypeEnum.
-    TypeEnum = [
-      "USER_DEFINED_SAFETY_CRITERION",
-      "ADULT_CONTENT",
-      "ARMS_AND_AMMUNITION",
-      "MISINFORMATION",
-      "PROFANITY",
-      "POLITICS",
-      "DISCLOSURE",
     ].freeze
 
     class AdvancedAiAnalysis < Zelf::Model; end
@@ -454,7 +456,7 @@ module Zelf
       field :status, "status"
       # Signed, time-limited download of the run's analysis payload: download_url...
       field :result, "result", cast: ResultFile
-      # Signed link to the run's interactive dashboard
+      # Link to the run's interactive dashboard
       field :dashboard_url, "dashboard_url"
       # When the run was created (UTC, ISO-8601)
       field :created_at, "created_at", cast: :time
@@ -472,7 +474,7 @@ module Zelf
       field :id, "id"
       # Run status: one of IN_PROGRESS, COMPLETED, EMPTY_RESULT (finished with no...
       field :status, "status"
-      # Signed link to the run's interactive dashboard, for showing a person the analysis
+      # Link to the run's interactive dashboard, for showing a person the analysis
       field :dashboard_url, "dashboard_url"
       # Why a FAILED run did not run: quota_exceeded when the brand's credits are used...
       field :failure_reason, "failure_reason"

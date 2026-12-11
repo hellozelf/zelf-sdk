@@ -1813,7 +1813,7 @@ export interface components {
       readonly status: string
       /** @description Signed, time-limited download of the run's analysis payload: `download_url` (request it to retrieve the JSON), `expires_at` (Unix epoch seconds, approximately 24h TTL), and `format` (`json`). The document behind it follows the `AdvancedAiAnalysisReport` schema. `null` until the run completes. */
       readonly result?: components['schemas']['ResultFile'] | null
-      /** @description Signed link to the run's interactive dashboard. Valid for about 72 hours. `null` while a fresh link is being prepared; read the run again to get it. */
+      /** @description Link to the run's interactive dashboard. A signed link is valid for about 72 hours; a custom link (`https://insights.hellozelf.com/<name>`) does not expire. `null` while a fresh link is being prepared; read the run again to get it. */
       readonly dashboard_url: string | null
       /**
        * Format: date-time
@@ -1839,7 +1839,7 @@ export interface components {
       readonly id: string
       /** @description Run status: one of `IN_PROGRESS`, `COMPLETED`, `EMPTY_RESULT` (finished with no matching content), or `FAILED`. */
       readonly status: string
-      /** @description Signed link to the run's interactive dashboard, for showing a person the analysis. Valid for about 72 hours. `null` while a fresh link is being prepared; read the run again to get it. */
+      /** @description Link to the run's interactive dashboard, for showing a person the analysis. A signed link is valid for about 72 hours; a custom link (`https://insights.hellozelf.com/<name>`) does not expire. `null` while a fresh link is being prepared; read the run again to get it. */
       readonly dashboard_url: string | null
       /** @description Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`. */
       readonly failure_reason: string | null
@@ -3725,14 +3725,25 @@ export interface components {
      */
     SafetyCheckRequest: {
       /**
-       * @description Category of the safety criterion. One of `USER_DEFINED_SAFETY_CRITERION`, `ADULT_CONTENT`, `ARMS_AND_AMMUNITION`, `MISINFORMATION`, `PROFANITY`, `POLITICS`, `DISCLOSURE`.
+       * @description Category of the safety criterion. One of `USER_DEFINED_SAFETY_CRITERION`, `ADULT_CONTENT`, `ARMS_AND_AMMUNITION`, `SENSITIVE_NEWS_TRAGEDY`, `MISINFORMATION`, `PROFANITY`, `ALCOHOL_AND_TOBACCO`, `POLITICS`, `DISCLOSURE`.
        *
        *     `DISCLOSURE` looks for explicit sponsorship disclosures (for example `#ad`, a paid partnership, an affiliate commission or a gifted product) in each video's on-screen text, speech transcription, title and caption. It is not scored as a violation: findings are listed under `disclosures` in the result payload, one entry per signal found.
        */
-      type: components['schemas']['TypeEnum']
+      type: components['schemas']['SafetyCheckType']
       /** @description Label for `USER_DEFINED_SAFETY_CRITERION`, stored as the criterion's `value`. Ignored for predefined types. */
       extra?: string | null
     }
+    /** @enum {string} */
+    SafetyCheckType:
+      | 'USER_DEFINED_SAFETY_CRITERION'
+      | 'ADULT_CONTENT'
+      | 'ARMS_AND_AMMUNITION'
+      | 'SENSITIVE_NEWS_TRAGEDY'
+      | 'MISINFORMATION'
+      | 'PROFANITY'
+      | 'ALCOHOL_AND_TOBACCO'
+      | 'POLITICS'
+      | 'DISCLOSURE'
     /** @enum {string} */
     SecretTypeEnum: 'default' | 'new'
     /** @enum {string} */
@@ -3802,15 +3813,6 @@ export interface components {
     StigmaSignalEnum: 'proud_open' | 'matter_of_fact' | 'defensive' | 'hiding' | 'none'
     /** @enum {string} */
     SubBrandTypeEnum: 'COMPETITIVE' | 'THEME'
-    /** @enum {string} */
-    TypeEnum:
-      | 'USER_DEFINED_SAFETY_CRITERION'
-      | 'ADULT_CONTENT'
-      | 'ARMS_AND_AMMUNITION'
-      | 'MISINFORMATION'
-      | 'PROFANITY'
-      | 'POLITICS'
-      | 'DISCLOSURE'
     /** @description Live consumption for the brand behind the current credentials. */
     Usage: {
       /** @description Brand these figures belong to. */

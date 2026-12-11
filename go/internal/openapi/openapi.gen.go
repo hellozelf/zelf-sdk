@@ -191,6 +191,19 @@ const (
 	ResourceEnumCreator ResourceEnum = "creator"
 )
 
+// Defines values for SafetyCheckType.
+const (
+	ADULTCONTENT               SafetyCheckType = "ADULT_CONTENT"
+	ALCOHOLANDTOBACCO          SafetyCheckType = "ALCOHOL_AND_TOBACCO"
+	ARMSANDAMMUNITION          SafetyCheckType = "ARMS_AND_AMMUNITION"
+	DISCLOSURE                 SafetyCheckType = "DISCLOSURE"
+	MISINFORMATION             SafetyCheckType = "MISINFORMATION"
+	POLITICS                   SafetyCheckType = "POLITICS"
+	PROFANITY                  SafetyCheckType = "PROFANITY"
+	SENSITIVENEWSTRAGEDY       SafetyCheckType = "SENSITIVE_NEWS_TRAGEDY"
+	USERDEFINEDSAFETYCRITERION SafetyCheckType = "USER_DEFINED_SAFETY_CRITERION"
+)
+
 // Defines values for SecretTypeEnum.
 const (
 	Default SecretTypeEnum = "default"
@@ -236,17 +249,6 @@ const (
 const (
 	COMPETITIVE SubBrandTypeEnum = "COMPETITIVE"
 	THEME       SubBrandTypeEnum = "THEME"
-)
-
-// Defines values for TypeEnum.
-const (
-	ADULTCONTENT               TypeEnum = "ADULT_CONTENT"
-	ARMSANDAMMUNITION          TypeEnum = "ARMS_AND_AMMUNITION"
-	DISCLOSURE                 TypeEnum = "DISCLOSURE"
-	MISINFORMATION             TypeEnum = "MISINFORMATION"
-	POLITICS                   TypeEnum = "POLITICS"
-	PROFANITY                  TypeEnum = "PROFANITY"
-	USERDEFINEDSAFETYCRITERION TypeEnum = "USER_DEFINED_SAFETY_CRITERION"
 )
 
 // Defines values for WebhookPushDeliveryMode.
@@ -644,7 +646,7 @@ type AdvancedAiAnalysisResult struct {
 	// CreatedAt When the run was created (UTC, ISO-8601).
 	CreatedAt time.Time `json:"created_at"`
 
-	// DashboardUrl Signed link to the run's interactive dashboard. Valid for about 72 hours. `null` while a fresh link is being prepared; read the run again to get it.
+	// DashboardUrl Link to the run's interactive dashboard. A signed link is valid for about 72 hours; a custom link (`https://insights.hellozelf.com/<name>`) does not expire. `null` while a fresh link is being prepared; read the run again to get it.
 	DashboardUrl nullable.Nullable[string] `json:"dashboard_url"`
 
 	// FailureReason Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`.
@@ -668,7 +670,7 @@ type AdvancedAiAnalysisResult struct {
 // The run “result“ is not included; retrieve it from
 // `advanced_ai_analysis.results` once “status“ is `COMPLETED`.
 type AdvancedAiAnalysisRun struct {
-	// DashboardUrl Signed link to the run's interactive dashboard, for showing a person the analysis. Valid for about 72 hours. `null` while a fresh link is being prepared; read the run again to get it.
+	// DashboardUrl Link to the run's interactive dashboard, for showing a person the analysis. A signed link is valid for about 72 hours; a custom link (`https://insights.hellozelf.com/<name>`) does not expire. `null` while a fresh link is being prepared; read the run again to get it.
 	DashboardUrl nullable.Nullable[string] `json:"dashboard_url"`
 
 	// FailureReason Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up, otherwise `null`.
@@ -3019,11 +3021,14 @@ type SafetyCheckRequest struct {
 	// Extra Label for `USER_DEFINED_SAFETY_CRITERION`, stored as the criterion's `value`. Ignored for predefined types.
 	Extra nullable.Nullable[string] `json:"extra,omitempty"`
 
-	// Type Category of the safety criterion. One of `USER_DEFINED_SAFETY_CRITERION`, `ADULT_CONTENT`, `ARMS_AND_AMMUNITION`, `MISINFORMATION`, `PROFANITY`, `POLITICS`, `DISCLOSURE`.
+	// Type Category of the safety criterion. One of `USER_DEFINED_SAFETY_CRITERION`, `ADULT_CONTENT`, `ARMS_AND_AMMUNITION`, `SENSITIVE_NEWS_TRAGEDY`, `MISINFORMATION`, `PROFANITY`, `ALCOHOL_AND_TOBACCO`, `POLITICS`, `DISCLOSURE`.
 	//
 	// `DISCLOSURE` looks for explicit sponsorship disclosures (for example `#ad`, a paid partnership, an affiliate commission or a gifted product) in each video's on-screen text, speech transcription, title and caption. It is not scored as a violation: findings are listed under `disclosures` in the result payload, one entry per signal found.
-	Type TypeEnum `json:"type"`
+	Type SafetyCheckType `json:"type"`
 }
+
+// SafetyCheckType defines model for SafetyCheckType.
+type SafetyCheckType string
 
 // SecretTypeEnum defines model for SecretTypeEnum.
 type SecretTypeEnum string
@@ -3153,9 +3158,6 @@ type StigmaSignalEnum string
 
 // SubBrandTypeEnum defines model for SubBrandTypeEnum.
 type SubBrandTypeEnum string
-
-// TypeEnum defines model for TypeEnum.
-type TypeEnum string
 
 // Usage Live consumption for the brand behind the current credentials.
 type Usage struct {

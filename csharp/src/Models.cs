@@ -233,6 +233,25 @@ public static class ResourceEnum
 }
 
 /// <summary>
+/// Accepted values for SafetyCheckType.
+/// </summary>
+public static class SafetyCheckType
+{
+    public const string UserDefinedSafetyCriterion = "USER_DEFINED_SAFETY_CRITERION";
+    public const string AdultContent = "ADULT_CONTENT";
+    public const string ArmsAndAmmunition = "ARMS_AND_AMMUNITION";
+    public const string SensitiveNewsTragedy = "SENSITIVE_NEWS_TRAGEDY";
+    public const string Misinformation = "MISINFORMATION";
+    public const string Profanity = "PROFANITY";
+    public const string AlcoholAndTobacco = "ALCOHOL_AND_TOBACCO";
+    public const string Politics = "POLITICS";
+    public const string Disclosure = "DISCLOSURE";
+
+    /// <summary>Every value the API accepts here.</summary>
+    public static readonly IReadOnlyList<string> All = [UserDefinedSafetyCriterion, AdultContent, ArmsAndAmmunition, SensitiveNewsTragedy, Misinformation, Profanity, AlcoholAndTobacco, Politics, Disclosure];
+}
+
+/// <summary>
 /// Accepted values for SecretTypeEnum.
 /// </summary>
 public static class SecretTypeEnum
@@ -313,23 +332,6 @@ public static class SubBrandTypeEnum
 
     /// <summary>Every value the API accepts here.</summary>
     public static readonly IReadOnlyList<string> All = [Competitive, Theme];
-}
-
-/// <summary>
-/// Accepted values for TypeEnum.
-/// </summary>
-public static class TypeEnum
-{
-    public const string UserDefinedSafetyCriterion = "USER_DEFINED_SAFETY_CRITERION";
-    public const string AdultContent = "ADULT_CONTENT";
-    public const string ArmsAndAmmunition = "ARMS_AND_AMMUNITION";
-    public const string Misinformation = "MISINFORMATION";
-    public const string Profanity = "PROFANITY";
-    public const string Politics = "POLITICS";
-    public const string Disclosure = "DISCLOSURE";
-
-    /// <summary>Every value the API accepts here.</summary>
-    public static readonly IReadOnlyList<string> All = [UserDefinedSafetyCriterion, AdultContent, ArmsAndAmmunition, Misinformation, Profanity, Politics, Disclosure];
 }
 
 /// <summary>
