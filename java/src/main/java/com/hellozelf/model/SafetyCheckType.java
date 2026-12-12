@@ -4,21 +4,23 @@ package com.hellozelf.model;
 import java.util.List;
 
 /**
- * Accepted values for TypeEnum.
+ * Accepted values for SafetyCheckType.
  */
-public final class TypeEnum {
+public final class SafetyCheckType {
 
-    private TypeEnum() {
+    private SafetyCheckType() {
     }
 
     public static final String USER_DEFINED_SAFETY_CRITERION = "USER_DEFINED_SAFETY_CRITERION";
     public static final String ADULT_CONTENT = "ADULT_CONTENT";
     public static final String ARMS_AND_AMMUNITION = "ARMS_AND_AMMUNITION";
+    public static final String SENSITIVE_NEWS_TRAGEDY = "SENSITIVE_NEWS_TRAGEDY";
     public static final String MISINFORMATION = "MISINFORMATION";
     public static final String PROFANITY = "PROFANITY";
+    public static final String ALCOHOL_AND_TOBACCO = "ALCOHOL_AND_TOBACCO";
     public static final String POLITICS = "POLITICS";
     public static final String DISCLOSURE = "DISCLOSURE";
 
     /** Every value the API accepts here. */
-    public static final List<String> ALL = List.of(USER_DEFINED_SAFETY_CRITERION, ADULT_CONTENT, ARMS_AND_AMMUNITION, MISINFORMATION, PROFANITY, POLITICS, DISCLOSURE);
+    public static final List<String> ALL = List.of(USER_DEFINED_SAFETY_CRITERION, ADULT_CONTENT, ARMS_AND_AMMUNITION, SENSITIVE_NEWS_TRAGEDY, MISINFORMATION, PROFANITY, ALCOHOL_AND_TOBACCO, POLITICS, DISCLOSURE);
 }

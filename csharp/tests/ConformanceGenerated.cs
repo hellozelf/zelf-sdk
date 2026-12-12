@@ -1066,7 +1066,7 @@ public class ConformanceGenerated
         get
         {
             var data = new TheoryData<string>();
-            foreach (var name in new[] { "AccountTypeEnum", "AgeRangeEnum", "AnalysisScopeEnum", "BlankEnum", "ConfidenceEnum", "ContentFormEnum", "DecisionPostureEnum", "GenderEnum", "IntentEnum", "JourneyStageEnum", "KindEnum", "LastStatusEnum", "MentionTypeEnum", "PlatformEnum", "PricePerceptionEnum", "QualityPerceptionEnum", "ResourceEnum", "SecretTypeEnum", "SentimentEnum", "StanceEnum", "StateEnum", "StigmaSignalEnum", "SubBrandTypeEnum", "TypeEnum" })
+            foreach (var name in new[] { "AccountTypeEnum", "AgeRangeEnum", "AnalysisScopeEnum", "BlankEnum", "ConfidenceEnum", "ContentFormEnum", "DecisionPostureEnum", "GenderEnum", "IntentEnum", "JourneyStageEnum", "KindEnum", "LastStatusEnum", "MentionTypeEnum", "PlatformEnum", "PricePerceptionEnum", "QualityPerceptionEnum", "ResourceEnum", "SafetyCheckType", "SecretTypeEnum", "SentimentEnum", "StanceEnum", "StateEnum", "StigmaSignalEnum", "SubBrandTypeEnum" })
             {
                 data.Add(name);
             }

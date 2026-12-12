@@ -498,6 +498,52 @@ impl std::fmt::Display for ResourceEnum {
     }
 }
 
+/// Values accepted for SafetyCheckType.
+#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
+pub enum SafetyCheckType {
+    #[serde(rename = "USER_DEFINED_SAFETY_CRITERION")]
+    UserDefinedSafetyCriterion,
+    #[serde(rename = "ADULT_CONTENT")]
+    AdultContent,
+    #[serde(rename = "ARMS_AND_AMMUNITION")]
+    ArmsAndAmmunition,
+    #[serde(rename = "SENSITIVE_NEWS_TRAGEDY")]
+    SensitiveNewsTragedy,
+    #[serde(rename = "MISINFORMATION")]
+    Misinformation,
+    #[serde(rename = "PROFANITY")]
+    Profanity,
+    #[serde(rename = "ALCOHOL_AND_TOBACCO")]
+    AlcoholAndTobacco,
+    #[serde(rename = "POLITICS")]
+    Politics,
+    #[serde(rename = "DISCLOSURE")]
+    Disclosure,
+}
+
+impl SafetyCheckType {
+    /// The wire value.
+    pub fn as_str(&self) -> &'static str {
+        match self {
+            SafetyCheckType::UserDefinedSafetyCriterion => "USER_DEFINED_SAFETY_CRITERION",
+            SafetyCheckType::AdultContent => "ADULT_CONTENT",
+            SafetyCheckType::ArmsAndAmmunition => "ARMS_AND_AMMUNITION",
+            SafetyCheckType::SensitiveNewsTragedy => "SENSITIVE_NEWS_TRAGEDY",
+            SafetyCheckType::Misinformation => "MISINFORMATION",
+            SafetyCheckType::Profanity => "PROFANITY",
+            SafetyCheckType::AlcoholAndTobacco => "ALCOHOL_AND_TOBACCO",
+            SafetyCheckType::Politics => "POLITICS",
+            SafetyCheckType::Disclosure => "DISCLOSURE",
+        }
+    }
+}
+
+impl std::fmt::Display for SafetyCheckType {
+    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
+        f.write_str(self.as_str())
+    }
+}
+
 /// Values accepted for SecretTypeEnum.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
 pub enum SecretTypeEnum {
@@ -676,46 +722,6 @@ impl SubBrandTypeEnum {
 }
 
 impl std::fmt::Display for SubBrandTypeEnum {
-    fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
-        f.write_str(self.as_str())
-    }
-}
-
-/// Values accepted for TypeEnum.
-#[derive(Debug, Clone, Copy, PartialEq, Eq, Hash, Serialize, Deserialize)]
-pub enum TypeEnum {
-    #[serde(rename = "USER_DEFINED_SAFETY_CRITERION")]
-    UserDefinedSafetyCriterion,
-    #[serde(rename = "ADULT_CONTENT")]
-    AdultContent,
-    #[serde(rename = "ARMS_AND_AMMUNITION")]
-    ArmsAndAmmunition,
-    #[serde(rename = "MISINFORMATION")]
-    Misinformation,
-    #[serde(rename = "PROFANITY")]
-    Profanity,
-    #[serde(rename = "POLITICS")]
-    Politics,
-    #[serde(rename = "DISCLOSURE")]
-    Disclosure,
-}
-
-impl TypeEnum {
-    /// The wire value.
-    pub fn as_str(&self) -> &'static str {
-        match self {
-            TypeEnum::UserDefinedSafetyCriterion => "USER_DEFINED_SAFETY_CRITERION",
-            TypeEnum::AdultContent => "ADULT_CONTENT",
-            TypeEnum::ArmsAndAmmunition => "ARMS_AND_AMMUNITION",
-            TypeEnum::Misinformation => "MISINFORMATION",
-            TypeEnum::Profanity => "PROFANITY",
-            TypeEnum::Politics => "POLITICS",
-            TypeEnum::Disclosure => "DISCLOSURE",
-        }
-    }
-}
-
-impl std::fmt::Display for TypeEnum {
     fn fmt(&self, f: &mut std::fmt::Formatter<'_>) -> std::fmt::Result {
         f.write_str(self.as_str())
     }
@@ -964,7 +970,8 @@ pub struct AdvancedAiAnalysisResult {
     /// `null` until the run completes.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub result: Option<ResultFile>,
-    /// Signed link to the run's interactive dashboard. Valid for about 72 hours. `null` while a
+    /// Link to the run's interactive dashboard. A signed link is valid for about 72 hours; a
+    /// custom link (`https://insights.hellozelf.com/<name>`) does not expire. `null` while a
     /// fresh link is being prepared; read the run again to get it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dashboard_url: Option<String>,
@@ -987,9 +994,10 @@ pub struct AdvancedAiAnalysisRun {
     /// Run status: one of `IN_PROGRESS`, `COMPLETED`, `EMPTY_RESULT` (finished with no matching
     /// content), or `FAILED`.
     pub status: String,
-    /// Signed link to the run's interactive dashboard, for showing a person the analysis. Valid
-    /// for about 72 hours. `null` while a fresh link is being prepared; read the run again to
-    /// get it.
+    /// Link to the run's interactive dashboard, for showing a person the analysis. A signed
+    /// link is valid for about 72 hours; a custom link
+    /// (`https://insights.hellozelf.com/<name>`) does not expire. `null` while a fresh link is
+    /// being prepared; read the run again to get it.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub dashboard_url: Option<String>,
     /// Why a `FAILED` run did not run: `quota_exceeded` when the brand's credits are used up,
@@ -3186,14 +3194,14 @@ pub struct ResultFile {
 #[derive(Debug, Clone, Serialize, Deserialize)]
 pub struct SafetyCheckRequest {
     /// Category of the safety criterion. One of `USER_DEFINED_SAFETY_CRITERION`,
-    /// `ADULT_CONTENT`, `ARMS_AND_AMMUNITION`, `MISINFORMATION`, `PROFANITY`, `POLITICS`,
-    /// `DISCLOSURE`. `DISCLOSURE` looks for explicit sponsorship disclosures (for example
-    /// `#ad`, a paid partnership, an affiliate commission or a gifted product) in each video's
-    /// on-screen text, speech transcription, title and caption. It is not scored as a
-    /// violation: findings are listed under `disclosures` in the result payload, one entry per
-    /// signal found.
+    /// `ADULT_CONTENT`, `ARMS_AND_AMMUNITION`, `SENSITIVE_NEWS_TRAGEDY`, `MISINFORMATION`,
+    /// `PROFANITY`, `ALCOHOL_AND_TOBACCO`, `POLITICS`, `DISCLOSURE`. `DISCLOSURE` looks for
+    /// explicit sponsorship disclosures (for example `#ad`, a paid partnership, an affiliate
+    /// commission or a gifted product) in each video's on-screen text, speech transcription,
+    /// title and caption. It is not scored as a violation: findings are listed under
+    /// `disclosures` in the result payload, one entry per signal found.
     #[serde(rename = "type")]
-    pub r#type: TypeEnum,
+    pub r#type: SafetyCheckType,
     /// Label for `USER_DEFINED_SAFETY_CRITERION`, stored as the criterion's `value`. Ignored
     /// for predefined types.
     #[serde(default, skip_serializing_if = "Option::is_none")]

@@ -10,6 +10,17 @@ generated from, which has a version of its own.
 Entries below this line are written by `codegen/pipeline.py` from the
 structural diff between releases.
 
+## 1.6.0
+
+### Added
+- `SafetyCheckType`
+
+### Changed
+- `SafetyCheckRequest.type` changed type
+
+### Removed
+- `TypeEnum`
+
 ## 1.5.1
 
 ### Added
